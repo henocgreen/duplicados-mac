@@ -1,0 +1,22 @@
+# Prueba en una Mac real de GitHub: crea duplicados falsos, los mueve y los regresa.
+name: probar
+on: [push, pull_request]
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          D="$RUNNER_TEMP/prueba"; mkdir -p "$D/sub" "$D/Fotos.photoslibrary"
+          dd if=/dev/urandom of="$D/video.mp4" bs=1m count=2
+          cp "$D/video.mp4" "$D/video (1).mp4"
+          cp "$D/video.mp4" "$D/sub/otro nombre.mp4"
+          cp "$D/video.mp4" "$D/Fotos.photoslibrary/v.mp4"
+          dd if=/dev/urandom of="$D/distinto.mp4" bs=1m count=2
+          zsh duplicados.sh "$D" | tee salida.txt
+          grep -q "2 copias extra" salida.txt
+          zsh duplicados.sh "$D" --aplicar
+          test -f "$D/video.mp4" && test ! -e "$D/video (1).mp4" && test ! -e "$D/sub/otro nombre.mp4"
+          test -f "$D/distinto.mp4" && test -f "$D/Fotos.photoslibrary/v.mp4"
+          zsh deshacer.sh ~/Cuarentena-Mac/duplicados-*
+          test -f "$D/video (1).mp4" && test -f "$D/sub/otro nombre.mp4"
