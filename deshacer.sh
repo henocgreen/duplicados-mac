@@ -1,8 +1,8 @@
 #!/bin/zsh
 # deshacer.sh — Regresa cada archivo o carpeta a su lugar original.
 # Lee el registro.tsv (origen<TAB>destino) que deja la herramienta en la carpeta de cuarentena.
-# Uso: ./deshacer.sh ~/Cuarentena-Mac/NOMBRE-FECHA
-#      ./deshacer.sh ~/Cuarentena-Mac/NOMBRE-FECHA/registro.tsv
+# Uso: zsh deshacer.sh ~/Cuarentena-Mac/NOMBRE-FECHA
+#      zsh deshacer.sh ~/Cuarentena-Mac/NOMBRE-FECHA/registro.tsv
 # Nunca sobrescribe: si ya hay algo en el lugar original, lo avisa y lo deja como está.
 
 if [[ $1 == -h || $1 == --help || -z $1 ]]; then

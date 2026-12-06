@@ -3,10 +3,10 @@
 # y, si lo pides, mueve las copias extra a ~/Cuarentena-Mac, de donde se pueden regresar.
 #
 # Uso:
-#   ./duplicados.sh                      Revisa ~/Downloads. Solo muestra, no cambia nada.
-#   ./duplicados.sh ~/Documents          Revisa otra carpeta (incluye subcarpetas).
-#   ./duplicados.sh ~/Downloads --min 10 Solo archivos de 10 MB o más (por defecto 1).
-#   ./duplicados.sh ~/Downloads --aplicar  Mueve las copias extra a cuarentena.
+#   zsh duplicados.sh                      Revisa ~/Downloads. Solo muestra, no cambia nada.
+#   zsh duplicados.sh ~/Documents          Revisa otra carpeta (incluye subcarpetas).
+#   zsh duplicados.sh ~/Downloads --min 10 Solo archivos de 10 MB o más (por defecto 1).
+#   zsh duplicados.sh ~/Downloads --aplicar  Mueve las copias extra a cuarentena.
 #
 # De cada grupo se conserva el archivo con el nombre más corto ("foto.jpg" antes que "foto (1).jpg").
 # No toca bibliotecas de Fotos, iMovie, Final Cut, Música ni apps.
@@ -80,7 +80,7 @@ echo "Grupos de archivos repetidos: $grupos. ${#extras} copias extra que ocupan 
 
 if (( ! aplicar )); then
   echo "Esto fue solo una revisión, no se movió nada."
-  echo "Para mover las copias extra a cuarentena: ./duplicados.sh ${(q-)carpeta} --aplicar"
+  echo "Para mover las copias extra a cuarentena: zsh duplicados.sh ${(q-)carpeta} --aplicar"
   exit 0
 fi
 
@@ -100,4 +100,4 @@ done
 echo
 echo "Listo: $movidos copias movidas a $(corta $CUARENTENA)"
 echo "• Revisa que todo esté bien y luego arrastra esa carpeta a la Papelera para liberar el espacio."
-echo "• Para regresarlas: ./deshacer.sh \"$CUARENTENA\""
+echo "• Para regresarlas: zsh deshacer.sh \"$CUARENTENA\""
